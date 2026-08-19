@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Okyanus Bank</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#eef5f9;
+    color:#173247;
+}
+
+/* GİRİŞ */
+
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#063d5d,#0878aa);
+}
+
+.loginBox{
+    width:370px;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 40px #0005;
+}
+
+.loginBox h1{
+    text-align:center;
+    color:#063d5d;
+}
+
+.loginBox p{
+    text-align:center;
+    color:#71818b;
+}
+
+.loginBox input{
+    width:100%;
+    padding:13px;
+    margin:8px 0;
+    border:1px solid #ccd9e0;
+    border-radius:9px;
+    font-size:15px;
+}
+
+.loginBtn{
+    width:100%;
+    padding:13px;
+    margin-top:12px;
+    border:0;
+    border-radius:9px;
+    background:#0878aa;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.loginBtn:hover{
+    background:#063d5d;
+}
+
+#error{
+    color:#d62828;
+    text-align:center;
+    display:none;
+    margin-top:12px;
+}
+
+/* PANEL */
+
+#panelPage{
+    display:none;
+    min-height:100vh;
+}
+
+.sidebar{
+    width:250px;
+    background:#063d5d;
+    color:white;
+    padding:24px;
+    min-height:100vh;
+    position:fixed;
+}
+
+.sidebar h1{
+    font-size:21px;
+}
+
+.badge{
+    font-size:11px;
+    opacity:.7;
+    margin-bottom:25px;
+}
+
+.sidebar button{
+    display:block;
+    width:100%;
+    padding:13px;
+    margin:5px 0;
+    border:0;
+    border-radius:9px;
+    background:transparent;
+    color:white;
+    text-align:left;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.sidebar button:hover,
+.sidebar button.active{
+    background:#0c668f;
+}
+
+main{
+    margin-left:250px;
+    padding:35px;
+    max-width:1200px;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+h2{
+    margin:0;
+    font-size:30px;
+}
+
+header p{
+    margin:5px 0;
+    color:#70818d;
+}
+
+.admin{
+    background:white;
+    padding:12px 18px;
+    border-radius:12px;
+}
+
+.page{
+    display:none;
+}
+
+.page.show{
+    display:block;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.card,.panel{
+    background:white;
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 5px 20px #0000000b;
+    margin-bottom:18px;
+}
+
+.card span{
+    display:block;
+    color:#71818b;
+    margin-bottom:10px;
+}
+
+.card b{
+    font-size:28px;
+}
+
+.ok{
+    color:#159447;
+}
+
+.primary{
+    background:#0878aa!important;
+    color:white!important;
+    border:0!important;
+    padding:11px 16px;
+    border-radius:9px;
+    cursor:pointer;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.user,.transaction,.message{
+    padding:15px;
+    border-bottom:1px solid #e4ebef;
+    display:flex;
+    justify-content:space-between;
+}
+
+.status{
+    color:#159447;
+}
+
+.panel input,
+.panel select,
+.panel textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccd9e0;
+    border-radius:9px;
+    margin:8px 0 16px;
+}
+
+.panel textarea{
+    min-height:100px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* KOYU TEMA */
+
+body[data-theme="dark"]{
+    background:#17232d;
+    color:#eef5f9;
+}
+
+body[data-theme="dark"] .card,
+body[data-theme="dark"] .panel,
+body[data-theme="dark"] .admin{
+    background:#24333f;
+}
+
+@media(max-width:700px){
+
+.sidebar{
+    width:190px;
+}
+
+main{
+    margin-left:190px;
+    padding:18px;
+}
+
+.cards{
+    grid-template-columns:1fr;
+}
+
+.loginBox{
+    width:90%;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- ========================= -->
+<!-- GİRİŞ SAYFASI -->
+<!-- ========================= -->
+
+<div id="loginPage">
+
+<div class="loginBox">
+
+<h1>🌊 Okyanus Bank</h1>
+
+<p>Hesabınıza giriş yapın</p>
+
+<input
+id="username"
+type="text"
+placeholder="Kullanıcı adı"
+>
+
+<input
+id="password"
+type="password"
+placeholder="Şifre"
+>
+
+<button class="loginBtn" onclick="login()">
+Giriş Yap
+</button>
+
+<div id="error">
+Kullanıcı adı veya şifre hatalı!
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- ADMIN PANELİ -->
+<!-- ========================= -->
+
+<div id="panelPage">
+
+<aside class="sidebar">
+
+<h1>🌊 Okyanus Bank</h1>
+
+<div class="badge" id="roleText">
+KULLANICI PANELİ
+</div>
+
+<button class="active" data-page="home">
+🏠 Ana Sayfa
+</button>
+
+<button data-page="customers">
+👥 Müşteriler
+</button>
+
+<button data-page="transactions">
+💳 İşlemler
+</button>
+
+<button data-page="messages">
+💬 Mesajlar
+</button>
+
+<button data-page="settings">
+⚙️ Ayarlar
+</button>
+
+<button onclick="logout()">
+🚪 Çıkış
+</button>
+
+</aside>
+
+
+<main>
+
+<header>
+
+<div>
+
+<h2 id="title">
+Ana Sayfa
+</h2>
+
+<p>
+Okyanus Bank yönetim paneli
+</p>
+
+</div>
+
+<div class="admin">
+👤 <span id="loggedUser">Admin</span>
+</div>
+
+</header>
+
+
+<!-- ANA SAYFA -->
+
+<section id="home" class="page show">
+
+<div class="cards">
+
+<div class="card">
+<span>Toplam müşteri</span>
+<b id="count">10</b>
+</div>
+
+<div class="card">
+<span>Bekleyen işlem</span>
+<b id="pending">3</b>
+</div>
+
+<div class="card">
+<span>Sistem durumu</span>
+<b class="ok">Aktif</b>
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<h3>
+Hoş geldin, <span id="welcomeUser">Admin</span>!
+</h3>
+
+<p>
+Okyanus Bank hesabınız başarıyla açıldı.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- MÜŞTERİLER -->
+
+<section id="customers" class="page">
+
+<div class="panel">
+
+<div class="row">
+
+<h3>
+Müşteriler
+</h3>
+
+<button
+class="primary"
+id="addCustomer"
+>
++ Müşteri Ekle
+</button>
+
+</div>
+
+<div id="users"></div>
+
+</div>
+
+</section>
+
+
+<!-- İŞLEMLER -->
+
+<section id="transactions" class="page">
+
+<div class="panel">
+
+<div class="row">
+
+<h3>
+İşlemler
+</h3>
+
+<button
+class="primary"
+id="newTransaction"
+>
++ İşlem Ekle
+</button>
+
+</div>
+
+<div id="tx"></div>
+
+</div>
+
+</section>
+
+
+<!-- MESAJLAR -->
+
+<section id="messages" class="page">
+
+<div class="panel">
+
+<h3>
+Mesajlar
+</h3>
+
+<textarea
+id="message"
+placeholder="Mesaj yaz..."
+></textarea>
+
+<button
+class="primary"
+id="send"
+>
+Gönder
+</button>
+
+<div id="msgList"></div>
+
+</div>
+
+</section>
+
+
+<!-- AYARLAR -->
+
+<section id="settings" class="page">
+
+<div class="panel">
+
+<h3>
+Banka Ayarları
+</h3>
+
+<label>
+Banka adı
+</label>
+
+<input
+id="bankName"
+value="Okyanus Bank"
+>
+
+<label>
+Tema
+</label>
+
+<select id="theme">
+
+<option value="light">
+Açık
+</option>
+
+<option value="dark">
+Koyu
+</option>
+
+</select>
+
+<br><br>
+
+<button
+class="primary"
+onclick="saveSettings()"
+>
+Kaydet
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+</div>
+
+
+<script>
+
+/* =========================
+   KULLANICILAR
+========================= */
+
+const accounts = [
+
+{
+name:"Deniz",
+username:"admin",
+password:"okyanusadmin123",
+admin:true
+},
+
+{
+name:"Tolga Han Çağlar",
+username:"tolga",
+password:"tolga123",
+admin:false
+},
+
+{
+name:"Doğukan Sırgancı",
+username:"dogukan",
+password:"dogukan123",
+admin:false
+},
+
+{
+name:"Tuğçe Gevşek",
+username:"tugce",
+password:"tugce123",
+admin:false
+},
+
+{
+name:"Noyan Alper Cabbar",
+username:"noyan",
+password:"noyan123",
+admin:false
+},
+
+{
+name:"Hüsnü Can Armutçu",
+username:"husnu",
+password:"husnu123",
+admin:false
+},
+
+{
+name:"Gökay Dede",
+username:"gokay",
+password:"gokay123",
+admin:false
+},
+
+{
+name:"Zekai An",
+username:"zekai",
+password:"zekai123",
+admin:false
+},
+
+{
+name:"Nazım",
+username:"nazim",
+password:"nazim123",
+admin:false
+},
+
+{
+name:"Mustafa",
+username:"mustafa",
+password:"mustafa123",
+admin:false
+},
+
+{
+name:"Aziz Yener",
+username:"azizyener",
+password:"azizyener123",
+admin:false
+}
+
+];
+
+
+/* =========================
+   MÜŞTERİLER
+========================= */
+
+let users = accounts
+.filter(x=>!x.admin)
+.map(x=>({
+
+name:x.name,
+
+balance:100000,
+
+status:"Aktif"
+
+}));
+
+
+let transactions = [
+
+{
+text:"Hesap işlemi #1001",
+status:"Bekliyor"
+},
+
+{
+text:"Para transferi #1002",
+status:"Bekliyor"
+},
+
+{
+text:"Hesap açılışı #1003",
+status:"Bekliyor"
+}
+
+];
+
+
+let currentUser=null;
+
+
+/* =========================
+   GİRİŞ
+========================= */
+
+function login(){
+
+const username=
+document.getElementById("username").value.trim();
+
+const password=
+document.getElementById("password").value;
+
+const account=
+accounts.find(x=>
+x.username===username &&
+x.password===password
+);
+
+
+if(!account){
+
+document.getElementById("error").style.display="block";
+
+return;
+
+}
+
+
+currentUser=account;
+
+document.getElementById("error").style.display="none";
+
+document.getElementById("loginPage").style.display="none";
+
+document.getElementById("panelPage").style.display="flex";
+
+document.getElementById("loggedUser").textContent=account.name;
+
+document.getElementById("welcomeUser").textContent=account.name;
+
+
+/* ADMIN */
+
+if(account.admin){
+
+document.getElementById("roleText").textContent=
+"ADMIN PANELİ";
+
+}else{
+
+document.getElementById("roleText").textContent=
+"KULLANICI PANELİ";
+
+}
+
+}
+
+
+/* ENTER TUŞU */
+
+document.getElementById("password").addEventListener(
+"keydown",
+function(e){
+
+if(e.key==="Enter"){
+login();
+}
+
+});
+
+
+/* =========================
+   SAYFA DEĞİŞTİRME
+========================= */
+
+function showPage(id){
+
+document
+.querySelectorAll(".page")
+.forEach(x=>x.classList.remove("show"));
+
+document
+.getElementById(id)
+.classList.add("show");
+
+
+document
+.querySelectorAll(".sidebar button[data-page]")
+.forEach(x=>x.classList.remove("active"));
+
+
+const button=
+document.querySelector(`[data-page="${id}"]`);
+
+if(button)
+button.classList.add("active");
+
+
+const titles={
+
+home:"Ana Sayfa",
+
+customers:"Müşteriler",
+
+transactions:"İşlemler",
+
+messages:"Mesajlar",
+
+settings:"Ayarlar"
+
+};
+
+document.getElementById("title").textContent=
+titles[id];
+
+}
+
+
+document
+.querySelectorAll("[data-page]")
+.forEach(button=>{
+
+button.onclick=()=>showPage(button.dataset.page);
+
+});
+
+
+/* =========================
+   MÜŞTERİLER
+========================= */
+
+function renderUsers(){
+
+document.getElementById("users").innerHTML=
+
+users.map(user=>`
+
+<div class="user">
+
+<div>
+
+<b>${user.name}</b>
+
+<br>
+
+<small>
+Bakiye:
+${user.balance.toLocaleString("tr-TR")} ₺
+</small>
+
+</div>
+
+<span class="status">
+${user.status}
+</span>
+
+</div>
+
+`).join("");
+
+document.getElementById("count").textContent=
+users.length;
+
+}
+
+
+document.getElementById("addCustomer").onclick=()=>{
+
+const name=
+prompt("Müşteri adı:");
+
+if(name && name.trim()){
+
+users.push({
+
+name:name.trim(),
+
+balance:0,
+
+status:"Aktif"
+
+});
+
+renderUsers();
+
+}
+
+};
+
+
+/* =========================
+   İŞLEMLER
+========================= */
+
+function renderTransactions(){
+
+document.getElementById("tx").innerHTML=
+
+transactions.map(transaction=>`
+
+<div class="transaction">
+
+<span>
+${transaction.text}
+</span>
+
+<span>
+${transaction.status}
+</span>
+
+</div>
+
+`).join("");
+
+document.getElementById("pending").textContent=
+
+transactions.filter(
+x=>x.status==="Bekliyor"
+).length;
+
+}
+
+
+document.getElementById("newTransaction").onclick=()=>{
+
+const name=
+prompt("İşlem adı:");
+
+if(name && name.trim()){
+
+transactions.push({
+
+text:name.trim(),
+
+status:"Bekliyor"
+
+});
+
+renderTransactions();
+
+}
+
+};
+
+
+/* =========================
+   MESAJ
+========================= */
+
+document.getElementById("send").onclick=()=>{
+
+const message=
+document.getElementById("message").value.trim();
+
+if(!message)return;
+
+document
+.getElementById("msgList")
+.insertAdjacentHTML(
+
+"afterbegin",
+
+`
+
+<div class="message">
+
+<span>
+${message}
+</span>
+
+<small>
+Şimdi
+</small>
+
+</div>
+
+`
+
+);
+
+document.getElementById("message").value="";
+
+};
+
+
+/* =========================
+   AYARLAR
+========================= */
+
+function saveSettings(){
+
+const name=
+document.getElementById("bankName").value.trim();
+
+if(name){
+
+document.title=name+" | Admin";
+
+document
+.querySelector(".sidebar h1")
+.textContent="🌊 "+name;
+
+}
+
+document.body.dataset.theme=
+document.getElementById("theme").value;
+
+alert("Ayarlar kaydedildi!");
+
+}
+
+
+/* =========================
+   ÇIKIŞ
+========================= */
+
+function logout(){
+
+currentUser=null;
+
+document.getElementById("panelPage").style.display="none";
+
+document.getElementById("loginPage").style.display="flex";
+
+document.getElementById("username").value="";
+
+document.getElementById("password").value="";
+
+}
+
+
+/* BAŞLANGIÇ */
+
+renderUsers();
+
+renderTransactions();
+
+</script>
+
+</body>
+</html>
